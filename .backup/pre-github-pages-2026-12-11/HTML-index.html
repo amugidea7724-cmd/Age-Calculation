@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="حاسبة عمري MyAge، احسب عمرك بدقة بالسنوات والأشهر والأيام والساعات والثواني، واعرف الوقت المتبقي لعيد ميلادك القادم، واكتشف تفاصيل عمرك وطموحك ومجالك الجامعي والتخصصات المناسبة لك.">
+<meta name="keywords" content="حاسبة العمر، حساب العمر، احسب عمرك، حساب العمر بالميلادي، العمر بالسنوات والأشهر والأيام، حساب العمر بالثواني، كم عمري، موعد عيد الميلاد، التخصصات الجامعية، المجالات الجامعية">
+<title>حاسبة عمري | MyAge</title>
+<meta property="og:site_name" content="حاسبة عمري | MyAge">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="حاسبة العمر – احسب عمرك بالسنوات والأشهر والأيام والثواني">
+<meta property="og:description" content="حاسبة عمري MyAge، احسب عمرك بدقة بالسنوات والأشهر والأيام والساعات والثواني، واعرف الوقت المتبقي لعيد ميلادك القادم، واكتشف تفاصيل عمرك وطموحك ومجالك الجامعي والتخصصات المناسبة لك.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="حاسبة العمر – احسب عمرك بالسنوات والأشهر والأيام والثواني">
+<meta name="twitter:description" content="حاسبة عمري MyAge، احسب عمرك بدقة بالسنوات والأشهر والأيام والساعات والثواني، واعرف الوقت المتبقي لعيد ميلادك القادم، واكتشف تفاصيل عمرك وطموحك ومجالك الجامعي والتخصصات المناسبة لك.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "حاسبة عمري | MyAge",
+      "alternateName": "MyAge",
+      "inLanguage": "ar"
+    },
+    {
+      "@type": "WebPage",
+      "name": "حاسبة العمر – احسب عمرك بالسنوات والأشهر والأيام والثواني",
+      "description": "حاسبة عمري MyAge، احسب عمرك بدقة بالسنوات والأشهر والأيام والساعات والثواني، واعرف الوقت المتبقي لعيد ميلادك القادم، واكتشف تفاصيل عمرك وطموحك ومجالك الجامعي والتخصصات المناسبة لك.",
+      "inLanguage": "ar"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Reem+Kufi:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/particle-spheres.css">
+</head>
+
+<body>
+<canvas id="particleSpheres" class="particle-spheres" aria-hidden="true"></canvas>
+
+<main class="page-container">
+
+    <!-- الصفحة الأولى -->
+
+    <section class="page active" id="welcomePage">
+        <div class="glass-card">
+        
+            <div class="eyebrow">رحلة عبر الزمن</div>
+            <p class="description">
+                لكل ثانية عشتها حكاية ولكل يوم مرّ من عمرك قيمة.
+                اكتشف عمرك والوقت الذي عشته حتى اليوم
+            </p>
+            <button class="main-button" onclick="showPage('birthPage')">
+                احسب عمرك الان 
+            </button>
+        </div>
+    </section>
+
+    <!-- الصفحة الثانية -->
+
+    <section class="page" id="birthPage">
+        <div class="glass-card">
+            <button class="back-button" onclick="showPage('welcomePage')" aria-label="العودة إلى البداية">
+                <span>←</span>
+            </button>
+
+            
+            <div class="eyebrow">بداية حياتك </div>
+            <h2 class="main-title">متى كانت ولادتك؟</h2>
+            <p class="description">
+                أدخل تاريخ ميلادك لنحسب كم مضى من عمرك.
+            </p>
+
+            <div class="birth-fields">
+                <div class="field-group">
+                    <label for="birthDay">اليوم</label>
+                    <input id="birthDay" inputmode="numeric" maxlength="2" placeholder="يوم">
+                </div>
+                <div class="field-group">
+                    <label for="birthMonth">الشهر</label>
+                    <input id="birthMonth" inputmode="numeric" maxlength="2" placeholder="شهر">
+                </div>
+                <div class="field-group">
+                    <label for="birthYear">السنة</label>
+                    <input id="birthYear" inputmode="numeric" maxlength="4" placeholder="سنة">
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage" role="alert"></div>
+
+            <button class="main-button" onclick="calculateAge()">
+                احسب عمري الآن
+            </button>
+        </div>
+    </section>
+
+    <!-- الصفحة الثالثة -->
+
+    <section class="page" id="resultsPage">
+        <div class="glass-card results-card">
+            <button class="back-button" onclick="showPage('birthPage')" aria-label="العودة إلى تاريخ الميلاد">
+                <span>←</span>
+            </button>
+
+            <div class="results-heading">
+                <h2>تفاصيل عمرك</h2>
+                <p>الأرقام تتحدث مع مرور كل ثانية</p>
+            </div>
+
+            <div class="result-section">
+                <div class="section-title">عمرك الحالي</div>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-number" id="ageYears">0</span>
+                        <span class="result-label">سنة</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-number" id="ageMonths">0</span>
+                        <span class="result-label">شهر</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-number" id="ageDays">0</span>
+                        <span class="result-label">يوم</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <div class="section-title">الوقت الذي عشته</div>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-number" id="livedDays">0</span>
+                        <span class="result-label">إجمالي الأيام</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-number" id="livedHours">0</span>
+                        <span class="result-label">إجمالي الساعات</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-number" id="livedSeconds">0</span>
+                        <span class="result-label">إجمالي الثواني</span>
+                    </div>
+                </div>
+                <div class="result-note">يتم تحديث الوقت بشكل مباشر</div>
+            </div>
+
+            <div class="result-section">
+                <div class="section-title">المتبقي لعيد ميلادك القادم</div>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-number" id="nextMonths">0</span>
+                        <span class="result-label">أشهر</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-number" id="nextDays">0</span>
+                        <span class="result-label">أيام</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-number" id="nextHours">0</span>
+                        <span class="result-label">ساعات</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="main-button" onclick="showPage('ambitionPage')">
+                ما هو طموحك؟
+            </button>
+        </div>
+    </section>
+
+    <!-- الصفحة الرابعة -->
+
+    <section class="page" id="ambitionPage">
+        <div class="glass-card ambition-card">
+            <button class="back-button" onclick="showPage('resultsPage')" aria-label="العودة إلى النتائج">
+                <span>←</span>
+            </button>
+
+            <div class="card-symbol">✧</div>
+            <div class="eyebrow">المستقبل يبدأ الآن</div>
+            <h2 class="main-title">ما هو طموحك؟</h2>
+
+            <p class="description">
+                اختر الكلية التي تحلم بالالتحاق بها
+                واكتشف مجالاتها وأقسامها ومستقبلك فيها.
+            </p>
+
+            <div class="ambition-fields-title">اختر كليتك</div>
+
+            <div class="ambition-fields" id="ambitionFields">
+
+                <button class="ambition-field" data-field="الطب والعلوم الصحية">
+                    <span class="ambition-icon">✚</span>
+                    <span class="ambition-field-name">الطب والعلوم الصحية</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="الآداب والعلوم الإنسانية">
+                    <span class="ambition-icon">أ</span>
+                    <span class="ambition-field-name">الآداب والعلوم الإنسانية</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="اللغات">
+                    <span class="ambition-icon">文</span>
+                    <span class="ambition-field-name">اللغات</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="التربية">
+                    <span class="ambition-icon">✎</span>
+                    <span class="ambition-field-name">التربية</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="التجارة والاقتصاد">
+                    <span class="ambition-icon">▣</span>
+                    <span class="ambition-field-name">التجارة والاقتصاد</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="الشريعة والقانون">
+                    <span class="ambition-icon">⚖</span>
+                    <span class="ambition-field-name">الشريعة والقانون</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="الإعلام">
+                    <span class="ambition-icon">◎</span>
+                    <span class="ambition-field-name">الإعلام</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="العلوم العسكرية">
+                    <span class="ambition-icon">✪</span>
+                    <span class="ambition-field-name">العلوم العسكرية</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="البحرية">
+                    <span class="ambition-icon">⚓</span>
+                    <span class="ambition-field-name">البحرية</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="الطيران">
+                    <span class="ambition-icon">✈</span>
+                    <span class="ambition-field-name">الطيران</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="النفط والمعادن">
+                    <span class="ambition-icon">⚒</span>
+                    <span class="ambition-field-name">النفط والمعادن</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+                <button class="ambition-field" data-field="تكنولوجيا المعلومات">
+                    <span class="ambition-icon">IT</span>
+                    <span class="ambition-field-name">تكنولوجيا المعلومات</span>
+                    <span class="ambition-field-check">✓</span>
+                </button>
+
+            </div>
+
+            <div class="ambition-counter" id="ambitionCounter">
+                لم تختر أي كلية بعد
+            </div>
+
+            <button class="main-button" onclick="showCollegeDetails()">
+                اكتشف تفاصيل كليتك
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<footer class="developer-card">
+
+  <div class="developer-info">
+    <span class="developer-label">DEVELOPED BY</span>
+    <h3 class="developer-name">ABDULLAH MUGIDEA</h3>
+    <span class="developer-job">FULL STACK DEVELOPER</span>
+  </div>
+
+  <div class="social-links">
+
+    <a href="https://github.com/amugidea7724-cmd"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="GitHub"
+       title="GitHub">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.59 1.2 3.22.92.1-.72.39-1.2.7-1.48-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.43-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.75 1.03.75 2.08v3.1c0 .3.2.64.77.53A11.2 11.2 0 0 0 12 .8z"/>
+      </svg>
+    </a>
+
+    <a href="https://wa.me/967772487529"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="WhatsApp"
+       title="WhatsApp">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.3.7-1 .1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.6 2.5 3.9 3.5 1.4.6 2 .7 2.7.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/>
+      </svg>
+    </a>
+
+    <a href="mailto:amugidea7724@gmail.com"
+       aria-label="Email"
+       title="Email">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 3v11h18V7l-9 6-9-6z"/>
+      </svg>
+    </a>
+
+  </div>
+</footer>
+
+<script src="../js/particle-spheres.js"></script>
+<script src="../js/script.js"></script>
+
+</body>
+</html>
